@@ -8,6 +8,7 @@ project ("vulkan_guide")
 
 find_package(Vulkan REQUIRED)
 find_package(fmt REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
 add_subdirectory(third_party)
 

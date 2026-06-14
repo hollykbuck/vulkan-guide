@@ -7,6 +7,7 @@ project ("vulkan_guide")
 
 
 find_package(Vulkan REQUIRED)
+find_package(fmt REQUIRED)
 
 add_subdirectory(third_party)
 

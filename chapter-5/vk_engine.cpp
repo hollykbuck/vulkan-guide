@@ -1056,7 +1056,7 @@ void VulkanEngine::init_commands()
 
     VK_CHECK(vkAllocateCommandBuffers(_device, &cmdAllocInfo, &_immCommandBuffer));
 
-    _mainDeletionQueue.push_function([=]() { vkDestroyCommandPool(_device, _immCommandPool, nullptr); });
+    _mainDeletionQueue.push_function([=, self=this]() { vkDestroyCommandPool(self->_device, self->_immCommandPool, nullptr); });
 }
 
 void VulkanEngine::init_sync_structures()

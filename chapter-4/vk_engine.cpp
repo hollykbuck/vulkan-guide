@@ -567,9 +567,9 @@ void VulkanEngine::init_imgui()
 	ImGui_ImplVulkan_CreateFontsTexture();
 
 	// add the destroy the imgui created structures
-	_mainDeletionQueue.push_function([=]() {
+	_mainDeletionQueue.push_function([=, self=this]() {
 		ImGui_ImplVulkan_Shutdown();
-		vkDestroyDescriptorPool(_device, imguiPool, nullptr);
+		vkDestroyDescriptorPool(self->_device, imguiPool, nullptr);
 		});
 }
 void VulkanEngine::run()
@@ -801,9 +801,9 @@ void VulkanEngine::init_swapchain()
 	VK_CHECK(vkCreateImageView(_device, &dview_info, nullptr, &_depthImage.imageView));
 
 	//add to deletion queues
-	_mainDeletionQueue.push_function([=]() {
-		destroy_image(_depthImage);
-		destroy_image(_drawImage);
+	_mainDeletionQueue.push_function([=, self=this]() {
+		self->destroy_image(self->_depthImage);
+		self->destroy_image(self->_drawImage);
 	});
 }
 
@@ -830,8 +830,8 @@ void VulkanEngine::init_commands()
 
 	VK_CHECK(vkAllocateCommandBuffers(_device, &cmdAllocInfo, &_immCommandBuffer));
 
-	_mainDeletionQueue.push_function([=]() { 
-	vkDestroyCommandPool(_device, _immCommandPool, nullptr);
+	_mainDeletionQueue.push_function([=, self=this]() { 
+	vkDestroyCommandPool(self->_device, self->_immCommandPool, nullptr);
 	});
 }
 
@@ -930,7 +930,7 @@ void VulkanEngine::init_sync_structures()
 	}
 
 	VK_CHECK(vkCreateFence(_device, &fenceCreateInfo, nullptr, &_immFence));
-	_mainDeletionQueue.push_function([=]() { vkDestroyFence(_device, _immFence, nullptr); });
+	_mainDeletionQueue.push_function([=, self=this]() { vkDestroyFence(self->_device, self->_immFence, nullptr); });
 
 }
 

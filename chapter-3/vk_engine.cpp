@@ -461,9 +461,9 @@ void VulkanEngine::init_imgui()
 	ImGui_ImplVulkan_CreateFontsTexture();
 
 	// add the destroy the imgui created structures
-	_mainDeletionQueue.push_function([=]() {
+	_mainDeletionQueue.push_function([=, self=this]() {
 		ImGui_ImplVulkan_Shutdown();
-		vkDestroyDescriptorPool(_device, imguiPool, nullptr);
+		vkDestroyDescriptorPool(self->_device, imguiPool, nullptr);
 		});
 }
 void VulkanEngine::run()
@@ -686,12 +686,12 @@ void VulkanEngine::init_swapchain()
 	VK_CHECK(vkCreateImageView(_device, &dview_info, nullptr, &_depthImage.imageView));
 //< depthimg
 	//add to deletion queues
-	_mainDeletionQueue.push_function([=]() {
-		vkDestroyImageView(_device, _drawImage.imageView, nullptr);
-		vmaDestroyImage(_allocator, _drawImage.image, _drawImage.allocation);
+	_mainDeletionQueue.push_function([=, self=this]() {
+		vkDestroyImageView(self->_device, self->_drawImage.imageView, nullptr);
+		vmaDestroyImage(self->_allocator, self->_drawImage.image, self->_drawImage.allocation);
 
-		vkDestroyImageView(_device, _depthImage.imageView, nullptr);
-		vmaDestroyImage(_allocator, _depthImage.image, _depthImage.allocation);
+		vkDestroyImageView(self->_device, self->_depthImage.imageView, nullptr);
+		vmaDestroyImage(self->_allocator, self->_depthImage.image, self->_depthImage.allocation);
 	});
 }
 
@@ -736,8 +736,8 @@ void VulkanEngine::init_commands()
 
 	VK_CHECK(vkAllocateCommandBuffers(_device, &cmdAllocInfo, &_immCommandBuffer));
 
-	_mainDeletionQueue.push_function([=]() { 
-	vkDestroyCommandPool(_device, _immCommandPool, nullptr);
+	_mainDeletionQueue.push_function([=, self=this]() { 
+	vkDestroyCommandPool(self->_device, self->_immCommandPool, nullptr);
 	});
 }
 
@@ -836,7 +836,7 @@ void VulkanEngine::init_sync_structures()
 	}
 
 	VK_CHECK(vkCreateFence(_device, &fenceCreateInfo, nullptr, &_immFence));
-	_mainDeletionQueue.push_function([=]() { vkDestroyFence(_device, _immFence, nullptr); });
+	_mainDeletionQueue.push_function([=, self=this]() { vkDestroyFence(self->_device, self->_immFence, nullptr); });
 
 }
 

@@ -1,0 +1,60 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          libx11-dev \
+          libxcursor-dev \
+          libxinerama-dev \
+          libxrandr-dev \
+          libxi-dev \
+          libgl1-mesa-dev \
+          libglu1-mesa-dev \
+          libasound2-dev \
+          libpulse-dev \
+          libudev-dev \
+          libwayland-dev \
+          libxkbcommon-dev \
+          ninja-build
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Install Conan
+      run: |
+        pip install conan
+        conan profile detect --force
+
+    - name: Setup Vulkan SDK
+      uses: hollykbuck/setup-vulkan-sdk@main
+      with:
+        version: 1.4.350.0
+        cache: true
+
+    - name: Conan Install
+      run: |
+        conan install . --build=missing -s build_type=Release
+
+    - name: Configure CMake
+      run: |
+        cmake --preset conan-release
+
+    - name: Build
+      run: |
+        cmake --build --preset conan-release

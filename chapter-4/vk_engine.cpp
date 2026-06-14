@@ -754,7 +754,7 @@ void VulkanEngine::init_swapchain()
 
 	//hardcoding the depth format to 32 bit float
 	_drawImage.imageFormat = VK_FORMAT_R16G16B16A16_SFLOAT;
-	 _windowExtent;
+	_windowExtent;
 
 	//depth image size will match the window
 	VkExtent3D drawImageExtent = {

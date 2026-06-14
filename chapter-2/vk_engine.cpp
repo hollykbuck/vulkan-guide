@@ -5,6 +5,7 @@
 #include <SDL_vulkan.h>
 
 #include <thread>
+#include <chrono>
 #include <vk_types.h>
 #include <vk_initializers.h>
 
@@ -307,7 +308,7 @@ void VulkanEngine::run()
 			
 			ComputeEffect& selected = backgroundEffects[currentBackgroundEffect];
 		
-			ImGui::Text("Selected effect: ", selected.name);
+			ImGui::Text("Selected effect: %s", selected.name);
 		
 			ImGui::SliderInt("Effect Index", &currentBackgroundEffect,0, backgroundEffects.size() - 1);
 		
@@ -731,7 +732,7 @@ VK_CHECK(vkCreatePipelineLayout(_device, &computeLayout, nullptr, &_gradientPipe
 #if CHAPTER_STAGE < 2
 //> comp_pipeline_2
 	VkShaderModule computeDrawShader;
-	if (!vkutil::load_shader_module("../../shaders/gradient.comp.spv", _device, &computeDrawShader))
+	if (!vkutil::load_shader_module("../shaders/gradient.comp.spv", _device, &computeDrawShader))
 	{
 		fmt::print("Error when building the compute shader \n");
 	}
@@ -763,7 +764,7 @@ VK_CHECK(vkCreatePipelineLayout(_device, &computeLayout, nullptr, &_gradientPipe
 
 #elif CHAPTER_STAGE == 2
 VkShaderModule computeDrawShader;
-if (!vkutil::load_shader_module("../../shaders/gradient_color.comp.spv", _device, &computeDrawShader)) {
+if (!vkutil::load_shader_module("../shaders/gradient_color.comp.spv", _device, &computeDrawShader)) {
 	fmt::print("Error when building the compute shader \n");
 }
 
@@ -791,12 +792,12 @@ _mainDeletionQueue.push_function([&]() {
 #else
 //> comp_pipeline_multi
 VkShaderModule gradientShader;
-if (!vkutil::load_shader_module("../../shaders/gradient_color.comp.spv", _device, &gradientShader)) {
+if (!vkutil::load_shader_module("../shaders/gradient_color.comp.spv", _device, &gradientShader)) {
 	fmt::print("Error when building the compute shader \n");
 }
 
 VkShaderModule skyShader;
-if (!vkutil::load_shader_module("../../shaders/sky.comp.spv", _device, &skyShader)) {
+if (!vkutil::load_shader_module("../shaders/sky.comp.spv", _device, &skyShader)) {
 	fmt::print("Error when building the compute shader \n");
 }
 

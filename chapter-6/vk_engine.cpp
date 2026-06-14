@@ -5,15 +5,15 @@
 #include "vk_loader.h"
 #include "vk_descriptors.h"
 
-#include <SDL.h>
-#include <SDL_vulkan.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_vulkan.h>
 
 #include <vk_initializers.h>
 #include <vk_types.h>
 
 #include "VkBootstrap.h"
 
-#include "imgui_impl_sdl2.h"
+#include "imgui_impl_sdl3.h"
 #include "imgui_impl_vulkan.h"
 
 #include <glm/gtx/transform.hpp>
@@ -47,7 +47,7 @@ void VulkanEngine::init()
 
     SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE);
 
-    _window = SDL_CreateWindow("Vulkan Engine", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, _windowExtent.width,
+    _window = SDL_CreateWindow("Vulkan Engine", _windowExtent.width,
         _windowExtent.height, window_flags);
 
     init_vulkan();
@@ -569,35 +569,32 @@ void VulkanEngine::run()
         // Handle events on queue
         while (SDL_PollEvent(&e) != 0) {
             // close the window when user alt-f4s or clicks the X button
-            if (e.type == SDL_QUIT)
+            if (e.type == SDL_EVENT_QUIT)
                 bQuit = true;
 
-            if (e.type == SDL_WINDOWEVENT) {
-
-				if (e.window.event == SDL_WINDOWEVENT_RESIZED) {
-                    resize_requested = true;
-				}
-				if (e.window.event == SDL_WINDOWEVENT_MINIMIZED) {
-					freeze_rendering = true;
-				}
-				if (e.window.event == SDL_WINDOWEVENT_RESTORED) {
-					freeze_rendering = false;
-				}
+            if (e.type == SDL_EVENT_WINDOW_RESIZED) {
+                resize_requested = true;
             }
-            
+            if (e.type == SDL_EVENT_WINDOW_MINIMIZED) {
+                freeze_rendering = true;
+            }
+            if (e.type == SDL_EVENT_WINDOW_RESTORED) {
+                freeze_rendering = false;
+            }
+
             mainCamera.processSDLEvent(e);
-            ImGui_ImplSDL2_ProcessEvent(&e);
+            ImGui_ImplSDL3_ProcessEvent(&e);
         }
 
         if (freeze_rendering) continue;
 
-		if (resize_requested) {
-			resize_swapchain();
-		}
+        if (resize_requested) {
+            resize_swapchain();
+        }
 
         // imgui new frame
         ImGui_ImplVulkan_NewFrame();
-        ImGui_ImplSDL2_NewFrame();
+        ImGui_ImplSDL3_NewFrame();
 
         ImGui::NewFrame();
 
@@ -872,7 +869,7 @@ void VulkanEngine::init_vulkan()
     _instance = vkb_inst.instance;
     _debug_messenger = vkb_inst.debug_messenger;
 
-    SDL_Vulkan_CreateSurface(_window, _instance, &_surface);
+    SDL_Vulkan_CreateSurface(_window, _instance, NULL, &_surface);
 
     VkPhysicalDeviceVulkan13Features features13 {.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
     features13.dynamicRendering = true;
@@ -1023,7 +1020,7 @@ void VulkanEngine::resize_swapchain()
 	destroy_swapchain();
 
 	int w, h;
-	SDL_GetWindowSize(_window, &w, &h);
+	SDL_GetWindowSizeInPixels(_window, &w, &h);
 	_windowExtent.width = w;
 	_windowExtent.height = h;
 
@@ -1132,7 +1129,7 @@ void VulkanEngine::init_imgui()
 	ImGui::CreateContext();
 
 	// this initializes imgui for SDL
-	ImGui_ImplSDL2_InitForVulkan(_window);
+	ImGui_ImplSDL3_InitForVulkan(_window);
 
 	// this initializes imgui for Vulkan
 	ImGui_ImplVulkan_InitInfo init_info = {};
@@ -1146,20 +1143,19 @@ void VulkanEngine::init_imgui()
 	init_info.UseDynamicRendering = true;
 
 	//dynamic rendering parameters for imgui to use
-	init_info.PipelineRenderingCreateInfo = { .sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO };
-	init_info.PipelineRenderingCreateInfo.colorAttachmentCount = 1;
-	init_info.PipelineRenderingCreateInfo.pColorAttachmentFormats = &_swapchainImageFormat;
+	init_info.PipelineInfoMain.PipelineRenderingCreateInfo = { .sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO };
+	init_info.PipelineInfoMain.PipelineRenderingCreateInfo.colorAttachmentCount = 1;
+	init_info.PipelineInfoMain.PipelineRenderingCreateInfo.pColorAttachmentFormats = &_swapchainImageFormat;
 
 
-	init_info.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
+	init_info.PipelineInfoMain.MSAASamples = VK_SAMPLE_COUNT_1_BIT;
 
 	ImGui_ImplVulkan_Init(&init_info);
-
-	ImGui_ImplVulkan_CreateFontsTexture();
 
 	// add the destroy the imgui created structures
 	_mainDeletionQueue.push_function([=, self=this]() {
 		ImGui_ImplVulkan_Shutdown();
+		ImGui_ImplSDL3_Shutdown();
 		vkDestroyDescriptorPool(self->_device, imguiPool, nullptr);
 		});
 }

@@ -12,6 +12,7 @@ find_package(Vulkan REQUIRED)
 find_package(fmt REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(fastgltf REQUIRED)
+find_package(SDL3 REQUIRED)
 
 add_subdirectory(third_party)
 

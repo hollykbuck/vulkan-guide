@@ -20,9 +20,14 @@ target_link_libraries(vkbootstrap PUBLIC Vulkan::Vulkan $<$<BOOL:UNIX>:${CMAKE_D
 set_property(TARGET vkbootstrap PROPERTY CXX_STANDARD 20)
 
 #both vma and glm and header only libs so we only need the include path
-target_include_directories(vma INTERFACE vma)
+target_include_directories(vma INTERFACE ${Vulkan_INCLUDE_DIRS} ${Vulkan_INCLUDE_DIRS}/vma)
 
 target_include_directories(glm INTERFACE glm)
+
+# volk from Vulkan SDK
+add_library(volk STATIC ${Vulkan_INCLUDE_DIRS}/volk/volk.c)
+target_include_directories(volk PUBLIC ${Vulkan_INCLUDE_DIRS})
+target_link_libraries(volk PUBLIC ${CMAKE_DL_LIBS})
 
 #add_library(sdl2 INTERFACE)
 

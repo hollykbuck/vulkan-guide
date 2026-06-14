@@ -904,10 +904,10 @@ void VulkanEngine::init_background_pipelines()
 	//destroy structures properly
 	vkDestroyShaderModule(_device, gradientShader, nullptr);
 	vkDestroyShaderModule(_device, skyShader, nullptr);
-	_mainDeletionQueue.push_function([=]() {
-		vkDestroyPipelineLayout(_device, _gradientPipelineLayout, nullptr);
-		vkDestroyPipeline(_device, sky.pipeline, nullptr);
-		vkDestroyPipeline(_device, gradient.pipeline, nullptr);
+	_mainDeletionQueue.push_function([=, self=this]() {
+		vkDestroyPipelineLayout(self->_device, self->_gradientPipelineLayout, nullptr);
+		vkDestroyPipeline(self->_device, sky.pipeline, nullptr);
+		vkDestroyPipeline(self->_device, gradient.pipeline, nullptr);
 	});
 }
 

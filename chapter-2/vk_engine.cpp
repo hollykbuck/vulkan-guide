@@ -4,13 +4,12 @@
 #include <SDL.h>
 #include <SDL_vulkan.h>
 
+#include <thread>
 #include <vk_types.h>
 #include <vk_initializers.h>
 
 #include "VkBootstrap.h"
 #include <array>
-#include <iostream>
-#include <fstream>
 
 #include "imgui.h"
 #include "imgui_impl_sdl2.h"
@@ -844,10 +843,10 @@ backgroundEffects.push_back(sky);
 //destroy structures properly
 vkDestroyShaderModule(_device, gradientShader, nullptr);
 vkDestroyShaderModule(_device, skyShader, nullptr);
-_mainDeletionQueue.push_function([=]() {
-	vkDestroyPipelineLayout(_device, _gradientPipelineLayout, nullptr);
-	vkDestroyPipeline(_device, sky.pipeline, nullptr);
-	vkDestroyPipeline(_device, gradient.pipeline, nullptr);
+_mainDeletionQueue.push_function([=, self=this]() {
+	vkDestroyPipelineLayout(self->_device, self->_gradientPipelineLayout, nullptr);
+	vkDestroyPipeline(self->_device, sky.pipeline, nullptr);
+	vkDestroyPipeline(self->_device, gradient.pipeline, nullptr);
 });
 
 //< comp_pipeline_multi

@@ -1043,7 +1043,7 @@ void VulkanEngine::init_commands()
 
         VK_CHECK(vkAllocateCommandBuffers(_device, &cmdAllocInfo, &_frames[i]._mainCommandBuffer));
 
-        _mainDeletionQueue.push_function([=]() { vkDestroyCommandPool(_device, _frames[i]._commandPool, nullptr); });
+        _mainDeletionQueue.push_function([=, self=this]() { vkDestroyCommandPool(self->_device, self->_frames[i]._commandPool, nullptr); });
     }
 
     VK_CHECK(vkCreateCommandPool(_device, &commandPoolInfo, nullptr, &_immCommandPool));
@@ -1066,7 +1066,7 @@ void VulkanEngine::init_sync_structures()
     VkFenceCreateInfo fenceCreateInfo = vkinit::fence_create_info(VK_FENCE_CREATE_SIGNALED_BIT);
     VK_CHECK(vkCreateFence(_device, &fenceCreateInfo, nullptr, &_immFence));
 
-    _mainDeletionQueue.push_function([=]() { vkDestroyFence(_device, _immFence, nullptr); });
+    _mainDeletionQueue.push_function([=, self=this]() { vkDestroyFence(self->_device, self->_immFence, nullptr); });
 
     for (int i = 0; i < FRAME_OVERLAP; i++) {
 
@@ -1077,10 +1077,10 @@ void VulkanEngine::init_sync_structures()
         VK_CHECK(vkCreateSemaphore(_device, &semaphoreCreateInfo, nullptr, &_frames[i]._swapchainSemaphore));
         VK_CHECK(vkCreateSemaphore(_device, &semaphoreCreateInfo, nullptr, &_frames[i]._renderSemaphore));
 
-        _mainDeletionQueue.push_function([=]() {
-            vkDestroyFence(_device, _frames[i]._renderFence, nullptr);
-            vkDestroySemaphore(_device, _frames[i]._swapchainSemaphore, nullptr);
-            vkDestroySemaphore(_device, _frames[i]._renderSemaphore, nullptr);
+        _mainDeletionQueue.push_function([=, self=this]() {
+            vkDestroyFence(self->_device, self->_frames[i]._renderFence, nullptr);
+            vkDestroySemaphore(self->_device, self->_frames[i]._swapchainSemaphore, nullptr);
+            vkDestroySemaphore(self->_device, self->_frames[i]._renderSemaphore, nullptr);
         });
     }
 }
@@ -1154,9 +1154,9 @@ void VulkanEngine::init_imgui()
 	ImGui_ImplVulkan_CreateFontsTexture();
 
 	// add the destroy the imgui created structures
-	_mainDeletionQueue.push_function([=]() {
+	_mainDeletionQueue.push_function([=, self=this]() {
 		ImGui_ImplVulkan_Shutdown();
-		vkDestroyDescriptorPool(_device, imguiPool, nullptr);
+		vkDestroyDescriptorPool(self->_device, imguiPool, nullptr);
 	});
 }
 

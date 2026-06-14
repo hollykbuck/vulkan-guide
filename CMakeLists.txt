@@ -5,10 +5,13 @@ cmake_minimum_required (VERSION 3.28)
 
 project ("vulkan_guide")
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 find_package(Vulkan REQUIRED)
 find_package(fmt REQUIRED)
 find_package(nlohmann_json REQUIRED)
+find_package(fastgltf REQUIRED)
 
 add_subdirectory(third_party)
 

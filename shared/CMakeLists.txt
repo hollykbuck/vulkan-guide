@@ -1,6 +1,8 @@
 
 # Add source to this project's executable.
 add_library (vkguide_shared STATIC
+  vk_config.cpp
+  vk_config.h
   vk_types.h
   vk_initializers.cpp
   vk_initializers.h

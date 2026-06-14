@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ all-chapters-2, dev ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ all-chapters-2, dev ]
 
 jobs:
   build:

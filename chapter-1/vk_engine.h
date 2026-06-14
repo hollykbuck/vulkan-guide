@@ -5,6 +5,7 @@
 
 #include <vk_types.h>
 #include <vector>
+#include <vk_config.h>
 
 //> framedata
 struct FrameData {
@@ -53,6 +54,8 @@ public:
 	std::vector<VkImageView> _swapchainImageViews;
 	VkExtent2D _swapchainExtent;
 //< swap_init
+
+	EngineConfig config;
 
 	//initializes everything in the engine
 	void init();

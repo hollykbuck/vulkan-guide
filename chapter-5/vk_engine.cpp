@@ -197,12 +197,12 @@ void VulkanEngine::init_background_pipelines()
 	VK_CHECK(vkCreatePipelineLayout(_device, &computeLayout, nullptr, &_gradientPipelineLayout));
 
 	VkShaderModule gradientShader;
-	if (!vkutil::load_shader_module("../shaders/gradient_color.comp.spv", _device, &gradientShader)) {
+	if (!vkutil::load_shader_module((config.shader_path / "gradient_color.comp.spv").string().c_str(), _device, &gradientShader)) {
 		fmt::print("Error when building the compute shader \n");
 	}
 
 	VkShaderModule skyShader;
-	if (!vkutil::load_shader_module("../shaders/sky.comp.spv", _device, &skyShader)) {
+	if (!vkutil::load_shader_module((config.shader_path / "sky.comp.spv").string().c_str(), _device, &skyShader)) {
         fmt::print("Error when building the compute shader\n");
 	}
 
@@ -1090,7 +1090,7 @@ void VulkanEngine::init_sync_structures()
 
 void VulkanEngine::init_renderables()
 {
-    std::string structurePath = { "../assets/structure.glb" };
+    std::string structurePath = (config.asset_path / "structure.glb").string();
     auto structureFile = loadGltf(this,structurePath);
 
     assert(structureFile.has_value());
@@ -1226,12 +1226,12 @@ void VulkanEngine::init_descriptors()
 void GLTFMetallic_Roughness::build_pipelines(VulkanEngine* engine)
 {
 	VkShaderModule meshFragShader;
-	if (!vkutil::load_shader_module("../shaders/mesh.frag.spv", engine->_device, &meshFragShader)) {
+	if (!vkutil::load_shader_module((engine->config.shader_path / "mesh.frag.spv").string().c_str(), engine->_device, &meshFragShader)) {
 		fmt::println("Error when building the triangle fragment shader module");
 	}
 
 	VkShaderModule meshVertexShader;
-	if (!vkutil::load_shader_module("../shaders/mesh.vert.spv", engine->_device, &meshVertexShader)) {
+	if (!vkutil::load_shader_module((engine->config.shader_path / "mesh.vert.spv").string().c_str(), engine->_device, &meshVertexShader)) {
 		fmt::println("Error when building the triangle vertex shader module");
 	}
 

@@ -18,6 +18,7 @@
 #include <vk_descriptors.h>
 #include <vk_loader.h>
 #include <vk_pipelines.h>
+#include <vk_config.h>
 struct MeshAsset;
 namespace fastgltf {
 struct Mesh;
@@ -205,6 +206,8 @@ public:
     Camera mainCamera;
 
     EngineStats stats;
+
+    EngineConfig config;
 
 	std::vector<ComputeEffect> backgroundEffects;
 	int currentBackgroundEffect{ 0 };

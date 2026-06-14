@@ -10,6 +10,7 @@
 #include <functional>
 #include "vk_descriptors.h"
 #include "vk_loader.h"
+#include "vk_config.h"
 
 class VulkanEngine;
 
@@ -196,6 +197,8 @@ public:
 
 	std::vector<ComputeEffect> backgroundEffects;
 	int currentBackgroundEffect{ 0 };
+
+	EngineConfig config;
 
 	//material stuff
 	VkDescriptorSetLayout _gpuSceneDataDescriptorLayout;

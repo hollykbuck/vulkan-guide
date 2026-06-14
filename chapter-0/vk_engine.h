@@ -4,6 +4,7 @@
 #pragma once
 
 #include <vk_types.h>
+#include <vk_config.h>
 
 class VulkanEngine {
 public:
@@ -14,6 +15,8 @@ public:
 	VkExtent2D _windowExtent{ 1700 , 900 };
 
 	struct SDL_Window* _window{ nullptr };
+
+	EngineConfig config;
 
 	static VulkanEngine& Get();
 

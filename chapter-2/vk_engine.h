@@ -9,6 +9,7 @@
 #include <deque>
 #include <functional>
 #include "vk_descriptors.h"
+#include <vk_config.h>
 
 struct DeletionQueue 
 {
@@ -111,6 +112,9 @@ public:
 	std::vector<ComputeEffect> backgroundEffects;
 
 	int currentBackgroundEffect{ 0 };
+
+	EngineConfig config;
+
 	//initializes everything in the engine
 	void init();
 
